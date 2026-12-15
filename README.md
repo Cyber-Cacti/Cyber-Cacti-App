@@ -12,12 +12,31 @@ Cyber Cacti is an app combining environmental awareness, robotics and hedgehog c
 
 ## Platforms
 
-- Windows 11
+### Windows
+- **Windows 10 / 11 (x64):** Download `CyberCacti.exe` and double-click to run.
 
-## Updates
+### macOS
+- **Apple Silicon (M1 / M2 / M3 / M4):** Download `CyberCacti-osx-arm64.dmg`
+- **Intel Macs:** Download `CyberCacti-osx-x64.dmg`
+- *Note: Because the app is not notarised with an Apple Developer ID, right-click `CyberCacti.app` and choose **Open** on first launch.*
 
-New versions will be published through GitHub Releases.
+### Linux
+- **Ubuntu / Debian / Kali / Mint (`.deb`):**
+  ```bash
+  sudo apt install ./cybercacti_1.0.0_amd64.deb
+  ```
+- **Fedora / RHEL / openSUSE (`.rpm`):**
+  ```bash
+  sudo dnf install ./CyberCacti-1.0.0-1.x86_64.rpm
+  ```
+- **Universal AppImage (`.AppImage`):**
+  ```bash
+  chmod +x CyberCacti-x86_64.AppImage
+  ./CyberCacti-x86_64.AppImage
+  ```
+- **Flatpak (`.flatpak`):**
+  ```bash
+  flatpak install ./CyberCacti-x86_64.flatpak
+  ```
+- **Portable Archive (`.tar.gz`):** Extract and run `./CyberCacti`.
 
-## How to download
-
-Click on the latest release, from the Releases tab on the right. From there, scroll down to Assets and double-click the .exe file in order to download it.
