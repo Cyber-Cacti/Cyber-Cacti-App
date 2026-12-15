@@ -1,6 +1,6 @@
 <UserControl x:Class="CyberCacti.Controls.HedgehogArt"
              xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://microsoft.comwinfx/2006/xaml">
+             xmlns:x="http://microsoft.com/winfx/2006/xaml">
     <Viewbox Stretch="Uniform">
         <Canvas Width="180" Height="120">
             <Ellipse Canvas.Left="28" Canvas.Top="96" Width="118" Height="16" Fill="#1A000000"/>
