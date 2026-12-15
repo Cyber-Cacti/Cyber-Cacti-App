@@ -1,5 +1,5 @@
 <UserControl x:Class="CyberCacti.Views.AppShell"
-             xmlns="https://github.com"
+             xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:CyberCacti.Controls">
     <Grid>
@@ -31,55 +31,55 @@
                           VerticalScrollBarVisibility="Auto"
                           HorizontalScrollBarVisibility="Disabled">
                 <StackPanel x:Name="NavPanel" Margin="12,0,12,8">
-                    <RadioButton Classes="NavButton"" GroupName="MainNav" Tag="Home" IsCheckedChanged="Nav_Checked">
+                    <RadioButton Classes="NavButton" GroupName="MainNav" Tag="Home" IsCheckedChanged="Nav_Checked">
                         <StackPanel Orientation="Horizontal">
                             <controls:NavGlyph Kind="Home" Margin="0,0,10,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                             <TextBlock Text="Home" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                         </StackPanel>
                     </RadioButton>
-                    <RadioButton Classes="NavButton"" GroupName="MainNav" Tag="Dashboard" IsCheckedChanged="Nav_Checked">
+                    <RadioButton Classes="NavButton" GroupName="MainNav" Tag="Dashboard" IsCheckedChanged="Nav_Checked">
                         <StackPanel Orientation="Horizontal">
                             <controls:NavGlyph Kind="Dashboard" Margin="0,0,10,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                             <TextBlock Text="Dashboard" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                         </StackPanel>
                     </RadioButton>
-                    <RadioButton Classes="NavButton"" GroupName="MainNav" Tag="About Us" IsCheckedChanged="Nav_Checked">
+                    <RadioButton Classes="NavButton" GroupName="MainNav" Tag="About Us" IsCheckedChanged="Nav_Checked">
                         <StackPanel Orientation="Horizontal">
                             <controls:NavGlyph Kind="About Us" Margin="0,0,10,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                             <TextBlock Text="About Us" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                         </StackPanel>
                     </RadioButton>
-                    <RadioButton Classes="NavButton"" GroupName="MainNav" Tag="Hedgehogs" IsCheckedChanged="Nav_Checked">
+                    <RadioButton Classes="NavButton" GroupName="MainNav" Tag="Hedgehogs" IsCheckedChanged="Nav_Checked">
                         <StackPanel Orientation="Horizontal">
                             <controls:NavGlyph Kind="Hedgehogs" Margin="0,0,10,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                             <TextBlock Text="Hedgehogs" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                         </StackPanel>
                     </RadioButton>
-                    <RadioButton Classes="NavButton"" GroupName="MainNav" Tag="How to Help" IsCheckedChanged="Nav_Checked">
+                    <RadioButton Classes="NavButton" GroupName="MainNav" Tag="How to Help" IsCheckedChanged="Nav_Checked">
                         <StackPanel Orientation="Horizontal">
                             <controls:NavGlyph Kind="How to Help" Margin="0,0,10,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                             <TextBlock Text="How to Help" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                         </StackPanel>
                     </RadioButton>
-                    <RadioButton Classes="NavButton"" GroupName="MainNav" Tag="More" IsCheckedChanged="Nav_Checked">
+                    <RadioButton Classes="NavButton" GroupName="MainNav" Tag="More" IsCheckedChanged="Nav_Checked">
                         <StackPanel Orientation="Horizontal">
                             <controls:NavGlyph Kind="More" Margin="0,0,10,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                             <TextBlock Text="More" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                         </StackPanel>
                     </RadioButton>
-                    <RadioButton Classes="NavButton"" GroupName="MainNav" Tag="Innovation Project" IsCheckedChanged="Nav_Checked">
+                    <RadioButton Classes="NavButton" GroupName="MainNav" Tag="Innovation Project" IsCheckedChanged="Nav_Checked">
                         <StackPanel Orientation="Horizontal">
                             <controls:NavGlyph Kind="Innovation Project" Margin="0,0,10,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                             <TextBlock Text="Innovation Project" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                         </StackPanel>
                     </RadioButton>
-                    <RadioButton Classes="NavButton"" GroupName="MainNav" Tag="Contact Us" IsCheckedChanged="Nav_Checked">
+                    <RadioButton Classes="NavButton" GroupName="MainNav" Tag="Contact Us" IsCheckedChanged="Nav_Checked">
                         <StackPanel Orientation="Horizontal">
                             <controls:NavGlyph Kind="Contact Us" Margin="0,0,10,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                             <TextBlock Text="Contact Us" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                         </StackPanel>
                     </RadioButton>
-                    <RadioButton Classes="NavButton"" GroupName="MainNav" Tag="Dash Game" IsCheckedChanged="Nav_Checked">
+                    <RadioButton Classes="NavButton" GroupName="MainNav" Tag="Dash Game" IsCheckedChanged="Nav_Checked">
                         <StackPanel Orientation="Horizontal">
                             <controls:NavGlyph Kind="Dash Game" Margin="0,0,10,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
                             <TextBlock Text="Dash Game" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
@@ -122,13 +122,13 @@
                 <Grid>
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock Text="YOUR HEDGEHOG CONSERVATION SPACE"
-                                   Classes="EyebrowText""/>
+                                   Classes="EyebrowText"/>
                         <TextBlock x:Name="WelcomeText"
                                    FontSize="17"
                                    FontWeight="SemiBold"
                                    Foreground="{StaticResource ForestBrush}"/>
                     </StackPanel>
-                    <Border Classes="PillBorder""
+                    <Border Classes="PillBorder"
                             Background="{StaticResource PaleBrush}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center">

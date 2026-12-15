@@ -1,12 +1,12 @@
 <UserControl x:Class="CyberCacti.Views.DashGamePage"
-             xmlns="https://github.com"
+             xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:CyberCacti.Controls">
     <StackPanel>
         <controls:PageHeader Title="Hedgehog Dash"
                              Subtitle="Collect apples, dodge logs and see how far you can run."/>
 
-        <Border Classes="CardBorder"" Padding="18">
+        <Border Classes="CardBorder" Padding="18">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -14,16 +14,16 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <TextBlock Text="SCORE" Classes="EyebrowText""/>
+                    <TextBlock Text="SCORE" Classes="EyebrowText"/>
                     <TextBlock x:Name="ScoreText" FontSize="26" FontWeight="SemiBold"
                                Foreground="{StaticResource ForestBrush}" Text="0"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1">
-                    <TextBlock Text="LIVES" Classes="EyebrowText""/>
+                    <TextBlock Text="LIVES" Classes="EyebrowText"/>
                     <StackPanel x:Name="LivesPanel" Orientation="Horizontal" Margin="0,6,0,0"/>
                 </StackPanel>
                 <StackPanel Grid.Column="2">
-                    <TextBlock Text="PERSONAL BEST" Classes="EyebrowText""/>
+                    <TextBlock Text="PERSONAL BEST" Classes="EyebrowText"/>
                     <TextBlock x:Name="BestText" FontSize="26" FontWeight="SemiBold"
                                Foreground="{StaticResource ForestBrush}"/>
                 </StackPanel>
@@ -31,7 +31,7 @@
         </Border>
 
         <TextBlock x:Name="InfoText"
-                   Classes="BodyText""
+                   Classes="BodyText"
                    FontWeight="SemiBold"
                    Foreground="{StaticResource MutedBrush}"
                    Margin="0,0,0,10"
@@ -51,11 +51,11 @@
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,8">
             <Button Content="Left" Click="Left_Click"/>
-            <Button Classes="PrimaryButton"" Content="Start / Restart" Click="Start_Click"/>
+            <Button Classes="PrimaryButton" Content="Start / Restart" Click="Start_Click"/>
             <Button Content="Right" Click="Right_Click"/>
         </StackPanel>
 
-        <TextBlock Classes="BodyText""
+        <TextBlock Classes="BodyText"
                    Foreground="{StaticResource MutedBrush}"
                    Text="Use the left and right arrow keys, A and D, or the buttons to change lanes. Collect apples and avoid logs."/>
     </StackPanel>

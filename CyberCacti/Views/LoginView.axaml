@@ -1,5 +1,5 @@
 <UserControl x:Class="CyberCacti.Views.LoginView"
-             xmlns="https://github.com"
+             xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:CyberCacti.Controls">
     <Grid Margin="32">
@@ -31,7 +31,7 @@
                                Foreground="#D5E2D5"
                                TextWrapping="Wrap"
                                Margin="0,14,0,0"/>
-                    <Border Classes="GoldRule"" Margin="0,22,0,18"/>
+                    <Border Classes="GoldRule" Margin="0,22,0,18"/>
                     <TextBlock Text="LEARN  ·  PROTECT  ·  MAKE A DIFFERENCE"
                                FontSize="11"
                                FontWeight="SemiBold"
@@ -46,15 +46,15 @@
         </Border>
 
         <Border Grid.Column="1"
-                Classes="CardBorder""
+                Classes="CardBorder"
                 Padding="32"
                 Margin="16,0,0,0"
                 VerticalAlignment="Center">
             <StackPanel>
-                <TextBlock Text="Welcome to Cyber Cacti" Classes="TitleText""/>
+                <TextBlock Text="Welcome to Cyber Cacti" Classes="TitleText"/>
                 <TextBlock x:Name="WelcomeHint"
                            Text="Sign in to continue your journey."
-                           Classes="SubtitleText""
+                           Classes="SubtitleText"
                            Margin="0,0,0,16"/>
 
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
@@ -72,7 +72,7 @@
                     <TextBlock Text="Confirm password" FontSize="12" FontWeight="SemiBold"/>
                     <TextBox PasswordChar="•" x:Name="ConfirmBox"/>
                     <TextBlock Text="Use at least 8 characters."
-                               Classes="EyebrowText""
+                               Classes="EyebrowText"
                                Margin="0,0,0,8"/>
                 </StackPanel>
 
@@ -84,14 +84,14 @@
                            Margin="0,0,0,8"/>
 
                 <Button x:Name="SubmitButton"
-                        Classes="PrimaryButton""
+                        Classes="PrimaryButton"
                         Content="Sign in"
                         HorizontalAlignment="Stretch"
                         Margin="0,4,0,10"
                         Click="Submit_Click"/>
 
                 <TextBlock Text="Your account and progress are stored locally on this computer."
-                           Classes="EyebrowText""/>
+                           Classes="EyebrowText"/>
             </StackPanel>
         </Border>
     </Grid>

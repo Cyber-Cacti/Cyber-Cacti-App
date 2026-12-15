@@ -1,5 +1,5 @@
 <UserControl x:Class="CyberCacti.Views.HomePage"
-             xmlns="https://github.com"
+             xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:CyberCacti.Controls">
     <StackPanel>
@@ -14,7 +14,7 @@
                     <ColumnDefinition Width="0.8*"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                    <Border Classes="PillBorder"" Margin="0,0,0,12">
+                    <Border Classes="PillBorder" Margin="0,0,0,12">
                         <TextBlock Text="Welcome to Cyber Cacti"
                                    FontSize="11"
                                    FontWeight="SemiBold"
@@ -29,7 +29,7 @@
                                Foreground="#D9E5D9"
                                TextWrapping="Wrap"
                                Margin="0,10,0,16"/>
-                    <Button Classes="PrimaryButton""
+                    <Button Classes="PrimaryButton"
                             Content="Explore how to help"
                             HorizontalAlignment="Left"
                             Click="Help_Click"/>
@@ -41,38 +41,38 @@
         <controls:PageHeader Title="Your conservation journey"
                              Subtitle="Every small step can make a difference."/>
 
-        <Border Classes="CardBorder"">
+        <Border Classes="CardBorder">
             <StackPanel>
-                <TextBlock Text="YOUR PROGRESS" Classes="EyebrowText""/>
+                <TextBlock Text="YOUR PROGRESS" Classes="EyebrowText"/>
                 <TextBlock x:Name="ProgressLabel"
                            FontSize="22"
                            FontWeight="SemiBold"
                            Foreground="{StaticResource ForestBrush}"
                            Margin="0,4,0,0"/>
                 <ProgressBar x:Name="ProgressBar"/>
-                <TextBlock x:Name="ProgressHint" Classes="BodyText""
+                <TextBlock x:Name="ProgressHint" Classes="BodyText"
                            Foreground="{StaticResource MutedBrush}"/>
             </StackPanel>
         </Border>
 
-        <Border Classes="CardBorder"">
+        <Border Classes="CardBorder">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Margin="0,0,12,0">
-                    <TextBlock Text="Explore hedgehogs" Classes="SectionTitle""/>
+                    <TextBlock Text="Explore hedgehogs" Classes="SectionTitle"/>
                     <TextBlock Text="Discover their habits, habitats and the challenges they face."
-                               Classes="BodyText""
+                               Classes="BodyText"
                                Foreground="{StaticResource MutedBrush}"
                                Margin="0,6,0,12"/>
                     <Button Content="Meet the hedgehogs" Click="Hedgehogs_Click" HorizontalAlignment="Left"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Margin="12,0,0,0">
-                    <TextBlock Text="Your dashboard" Classes="SectionTitle""/>
+                    <TextBlock Text="Your dashboard" Classes="SectionTitle"/>
                     <TextBlock Text="See your completed actions and personal best in Hedgehog Dash."
-                               Classes="BodyText""
+                               Classes="BodyText"
                                Foreground="{StaticResource MutedBrush}"
                                Margin="0,6,0,12"/>
                     <Button Content="View dashboard" Click="Dashboard_Click" HorizontalAlignment="Left"/>

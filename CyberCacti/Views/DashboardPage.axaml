@@ -1,74 +1,74 @@
 <UserControl x:Class="CyberCacti.Views.DashboardPage"
-             xmlns="https://github.com"
+             xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:CyberCacti.Controls">
     <StackPanel>
         <controls:PageHeader Title="Your Dashboard"
                              Subtitle="A snapshot of your Cyber Cacti journey."/>
 
-        <Border Classes="CardBorder"">
+        <Border Classes="CardBorder">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel>
-                    <TextBlock Text="ACTIONS COMPLETED" Classes="EyebrowText""/>
+                    <TextBlock Text="ACTIONS COMPLETED" Classes="EyebrowText"/>
                     <TextBlock x:Name="ActionsValue"
                                FontSize="36"
                                FontWeight="SemiBold"
                                Foreground="{StaticResource ForestBrush}"/>
                     <TextBlock Text="Out of 5 suggested actions"
-                               Classes="BodyText""
+                               Classes="BodyText"
                                Foreground="{StaticResource MutedBrush}"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1">
-                    <TextBlock Text="GAME HIGH SCORE" Classes="EyebrowText""/>
+                    <TextBlock Text="GAME HIGH SCORE" Classes="EyebrowText"/>
                     <TextBlock x:Name="ScoreValue"
                                FontSize="36"
                                FontWeight="SemiBold"
                                Foreground="{StaticResource ForestBrush}"/>
                     <TextBlock Text="Your best Dash Game result"
-                               Classes="BodyText""
+                               Classes="BodyText"
                                Foreground="{StaticResource MutedBrush}"/>
                 </StackPanel>
             </Grid>
         </Border>
 
-        <Border Classes="CardBorder"">
+        <Border Classes="CardBorder">
             <StackPanel>
-                <TextBlock Text="Your impact" Classes="SectionTitle""/>
+                <TextBlock Text="Your impact" Classes="SectionTitle"/>
                 <TextBlock x:Name="ImpactLabel" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,0"/>
                 <ProgressBar x:Name="ProgressBar"/>
                 <TextBlock x:Name="ImpactHint"
-                           Classes="BodyText""
+                           Classes="BodyText"
                            Foreground="{StaticResource MutedBrush}"
                            Margin="0,0,0,12"/>
-                <Button Classes="PrimaryButton""
+                <Button Classes="PrimaryButton"
                         Content="Open my checklist"
                         HorizontalAlignment="Left"
                         Click="Checklist_Click"/>
             </StackPanel>
         </Border>
 
-        <Border Classes="CardBorder"">
+        <Border Classes="CardBorder">
             <StackPanel>
-                <Border Classes="PillBorder"" Background="#F6EEDC" Margin="0,0,0,10">
+                <Border Classes="PillBorder" Background="#F6EEDC" Margin="0,0,0,10">
                     <TextBlock Text="Did you know?"
                                FontSize="11"
                                FontWeight="SemiBold"
                                Foreground="{StaticResource GoldBrush}"/>
                 </Border>
-                <TextBlock Text="Hedgehogs are night explorers" Classes="SectionTitle""/>
-                <TextBlock Classes="BodyText"" Margin="0,8,0,0"
+                <TextBlock Text="Hedgehogs are night explorers" Classes="SectionTitle"/>
+                <TextBlock Classes="BodyText" Margin="0,8,0,0"
                            Text="Hedgehogs are nocturnal. They usually come out after dusk to search for food and move between gardens, parks and hedgerows."/>
             </StackPanel>
         </Border>
 
-        <Border Classes="CardBorder"">
+        <Border Classes="CardBorder">
             <StackPanel>
-                <TextBlock Text="Your next mission" Classes="SectionTitle""/>
-                <TextBlock Classes="BodyText""
+                <TextBlock Text="Your next mission" Classes="SectionTitle"/>
+                <TextBlock Classes="BodyText"
                            Foreground="{StaticResource MutedBrush}"
                            Margin="0,8,0,0"
                            Text="Pick one wildlife-friendly action this week. A fence gap, a water dish or a quieter corner of the garden can all help."/>

@@ -1,5 +1,5 @@
 <UserControl x:Class="CyberCacti.Controls.HedgehogArt"
-             xmlns="https://github.com"
+             xmlns="https://github.com/avaloniaui"
              xmlns:x="http://microsoft.com">
     <Viewbox Stretch="Uniform">
         <Canvas Width="180" Height="120">
