@@ -1,7 +1,7 @@
 <Application x:Class="CyberCacti.App"
              xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             >
+             xmlns:x="http://schemas.https://microsoft.com"
+             RequestedThemeVariant="Light">
     <Application.Resources>
         <Color x:Key="ForestGreen">#254B3B</Color>
         <Color x:Key="DeepForest">#153328</Color>
@@ -27,54 +27,58 @@
         <SolidColorBrush x:Key="NavHoverBrush" Color="#214536"/>
         <SolidColorBrush x:Key="NavActiveBrush" Color="#2F5A46"/>
 
-        <FontFamily x:Key="AppFont">Segoe UI Variable, Segoe UI</FontFamily>
+        <FontFamily x:Key="AppFont">Segoe UI Variable, Segoe UI, Inter, Sans-Serif</FontFamily>
+    </Application.Resources>
 
-        <Style TargetType="Window">
+    <Application.Styles>
+        <FluentTheme />
+
+        <Style Selector="Window">
             <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
             <Setter Property="Background" Value="{StaticResource CreamBrush}"/>
             <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
         </Style>
 
-        <Style TargetType="TextBlock">
+        <Style Selector="TextBlock">
             <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
         </Style>
 
-        <Style x:Key="EyebrowText" TargetType="TextBlock">
+        <Style Selector="TextBlock.EyebrowText">
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
 
-        <Style x:Key="TitleText" TargetType="TextBlock">
+        <Style Selector="TextBlock.TitleText">
             <Setter Property="FontSize" Value="28"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Foreground" Value="{StaticResource ForestBrush}"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
 
-        <Style x:Key="SubtitleText" TargetType="TextBlock">
+        <Style Selector="TextBlock.SubtitleText">
             <Setter Property="FontSize" Value="15"/>
             <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="Margin" Value="0,4,0,0"/>
         </Style>
 
-        <Style x:Key="BodyText" TargetType="TextBlock">
+        <Style Selector="TextBlock.BodyText">
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="LineHeight" Value="22"/>
             <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
 
-        <Style x:Key="SectionTitle" TargetType="TextBlock">
+        <Style Selector="TextBlock.SectionTitle">
             <Setter Property="FontSize" Value="18"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Foreground" Value="{StaticResource ForestBrush}"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
 
-        <Style x:Key="CardBorder" TargetType="Border">
+        <Style Selector="Border.CardBorder">
             <Setter Property="Background" Value="{StaticResource WhiteBrush}"/>
             <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
@@ -83,7 +87,7 @@
             <Setter Property="Margin" Value="0,0,0,14"/>
         </Style>
 
-        <Style x:Key="GoldRule" TargetType="Border">
+        <Style Selector="Border.GoldRule">
             <Setter Property="Width" Value="40"/>
             <Setter Property="Height" Value="3"/>
             <Setter Property="Background" Value="{StaticResource GoldBrush}"/>
@@ -92,36 +96,14 @@
             <Setter Property="Margin" Value="0,12,0,20"/>
         </Style>
 
-        <Style x:Key="PillBorder" TargetType="Border">
+        <Style Selector="Border.PillBorder">
             <Setter Property="Background" Value="{StaticResource SageBrush}"/>
             <Setter Property="CornerRadius" Value="20"/>
             <Setter Property="Padding" Value="12,5"/>
             <Setter Property="HorizontalAlignment" Value="Left"/>
         </Style>
 
-        <ControlTemplate x:Key="RoundedButtonTemplate" TargetType="Button">
-            <Border x:Name="Bd"
-                    Background="{TemplateBinding Background}"
-                    CornerRadius="12"
-                    Padding="{TemplateBinding Padding}"
-                    SnapsToDevicePixels="True">
-                <ContentPresenter HorizontalAlignment="Center"
-                                  VerticalAlignment="Center"/>
-            </Border>
-            <ControlTemplate.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter TargetName="Bd" Property="Opacity" Value="0.92"/>
-                </Trigger>
-                <Trigger Property="IsPressed" Value="True">
-                    <Setter TargetName="Bd" Property="Opacity" Value="0.84"/>
-                </Trigger>
-                <Trigger Property="IsEnabled" Value="False">
-                    <Setter TargetName="Bd" Property="Opacity" Value="0.45"/>
-                </Trigger>
-            </ControlTemplate.Triggers>
-        </ControlTemplate>
-
-        <Style TargetType="Button">
+        <Style Selector="Button">
             <Setter Property="Background" Value="{StaticResource SageBrush}"/>
             <Setter Property="Foreground" Value="{StaticResource ForestBrush}"/>
             <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
@@ -130,95 +112,67 @@
             <Setter Property="Padding" Value="18,11"/>
             <Setter Property="Margin" Value="0,0,8,0"/>
             <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template" Value="{StaticResource RoundedButtonTemplate}"/>
+        </Style>
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+            <Setter Property="Opacity" Value="0.92"/>
+        </Style>
+        <Style Selector="Button:pressed /template/ ContentPresenter">
+            <Setter Property="Opacity" Value="0.84"/>
         </Style>
 
-        <Style x:Key="DefaultButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"/>
-
-        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Style Selector="Button.PrimaryButton">
             <Setter Property="Background" Value="{StaticResource ForestBrush}"/>
             <Setter Property="Foreground" Value="{StaticResource WhiteBrush}"/>
         </Style>
 
-        <Style x:Key="GhostButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Style Selector="Button.GhostButton">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="{StaticResource ForestBrush}"/>
         </Style>
 
-        <Style x:Key="NavButton" TargetType="RadioButton">
+        <Style Selector="RadioButton.NavButton">
+            <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Foreground" Value="#D7E6D8"/>
             <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="FontWeight" Value="Medium"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Margin" Value="0,2"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="Bd"
-                                Background="Transparent"
-                                CornerRadius="12"
-                                Padding="12,11">
-                            <ContentPresenter VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource NavHoverBrush}"/>
-                            </Trigger>
-                            <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource NavActiveBrush}"/>
-                                <Setter Property="Foreground" Value="White"/>
-                                <Setter Property="FontWeight" Value="SemiBold"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
+            <Setter Property="Padding" Value="12,11"/>
+            <Setter Property="CornerRadius" Value="12"/>
+        </Style>
+        <Style Selector="RadioButton.NavButton:pointerover">
+            <Setter Property="Background" Value="{StaticResource NavHoverBrush}"/>
+        </Style>
+        <Style Selector="RadioButton.NavButton:checked">
+            <Setter Property="Background" Value="{StaticResource NavActiveBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
         </Style>
 
-        <ControlTemplate x:Key="RoundedFieldTemplate" TargetType="Control">
-            <Border x:Name="Bd"
-                    Background="#FBFCFA"
-                    BorderBrush="{StaticResource LineBrush}"
-                    BorderThickness="1"
-                    CornerRadius="10"
-                    Padding="12,0">
-                <ScrollViewer x:Name="PART_ContentHost"
-                              VerticalAlignment="Center"/>
-            </Border>
-            <ControlTemplate.Triggers>
-                <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource ForestBrush}"/>
-                    <Setter TargetName="Bd" Property="BorderThickness" Value="1.5"/>
-                </Trigger>
-            </ControlTemplate.Triggers>
-        </ControlTemplate>
-
-        <Style TargetType="TextBox">
+        <Style Selector="TextBox">
             <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
             <Setter Property="FontSize" Value="15"/>
             <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
             <Setter Property="Background" Value="#FBFCFA"/>
             <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="12,0"/>
             <Setter Property="Height" Value="44"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Margin" Value="0,6,0,14"/>
-            <Setter Property="Template" Value="{StaticResource RoundedFieldTemplate}"/>
+        </Style>
+        <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="BorderBrush" Value="{StaticResource ForestBrush}"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
         </Style>
 
-        <Style TargetType="PasswordBox">
-            <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
-            <Setter Property="FontSize" Value="15"/>
-            <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
-            <Setter Property="Background" Value="#FBFCFA"/>
-            <Setter Property="Height" Value="44"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="0,6,0,14"/>
-            <Setter Property="Template" Value="{StaticResource RoundedFieldTemplate}"/>
-        </Style>
-
-        <Style TargetType="CheckBox">
+        <Style Selector="CheckBox">
             <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
@@ -227,28 +181,15 @@
             <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
 
-        <Style TargetType="ProgressBar">
+        <Style Selector="ProgressBar">
             <Setter Property="Height" Value="8"/>
             <Setter Property="Minimum" Value="0"/>
             <Setter Property="Maximum" Value="5"/>
             <Setter Property="Background" Value="{StaticResource SageBrush}"/>
             <Setter Property="Foreground" Value="{StaticResource ForestBrush}"/>
             <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="4"/>
             <Setter Property="Margin" Value="0,10,0,8"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ProgressBar">
-                        <Border x:Name="PART_Track"
-                                Background="{TemplateBinding Background}"
-                                CornerRadius="4">
-                            <Decorator x:Name="PART_Indicator" HorizontalAlignment="Left">
-                                <Border Background="{TemplateBinding Foreground}"
-                                        CornerRadius="4"/>
-                            </Decorator>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
         </Style>
-    </Application.Resources>
+    </Application.Styles>
 </Application>
