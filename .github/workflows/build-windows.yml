@@ -132,7 +132,7 @@ jobs:
           APPRUN
           chmod +x AppDir/AppRun
 
-          curl -fSL "https://https://github.com/releases/download/continuous/appimagetool-x86_64.AppImage" -o appimagetool
+          GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh release download continuous -R AppImage/appimagetool -p "appimagetool-x86_64.AppImage" -O appimagetool
           chmod +x appimagetool
           ARCH=x86_64 ./appimagetool --appimage-extract-and-run AppDir CyberCacti-x86_64.AppImage
 
