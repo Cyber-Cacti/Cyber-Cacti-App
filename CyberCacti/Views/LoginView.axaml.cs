@@ -40,8 +40,8 @@ public partial class LoginView : UserControl
             ? "Create a local account to save your checklist and high score."
             : "Sign in to continue your journey.";
         SubmitButton.Content = _registering ? "Create my account" : "Sign in";
-        SignInMode.Style = (Style)Application.Current!.FindResource(_registering ? "DefaultButton" : "PrimaryButton");
-        RegisterMode.Style = (Style)Application.Current!.FindResource(_registering ? "PrimaryButton" : "DefaultButton");
+        SignInMode.Classes.Set("PrimaryButton", !_registering);
+        RegisterMode.Classes.Set("PrimaryButton", _registering);
         Feedback.Text = "";
     }
 
