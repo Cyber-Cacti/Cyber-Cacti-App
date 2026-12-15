@@ -1,4 +1,4 @@
-name: Build Cyber Cacti Windows Release
+name: Build Cyber Cacti Releases
 
 on:
   workflow_dispatch:
@@ -9,9 +9,8 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  build-windows:
     runs-on: windows-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,18 +27,55 @@ jobs:
           -r win-x64
           --self-contained false
           -p:PublishSingleFile=true
-          -o ./publish
+          -o ./publish-win
 
-      - name: Save Windows executable artifact
+      - name: Save Windows artifact
         uses: actions/upload-artifact@v4
         with:
           name: CyberCacti-win-x64
-          path: publish/CyberCacti.exe
+          path: publish-win/CyberCacti.exe
 
-      - name: Upload executable to release
+      - name: Upload Windows executable to release
         uses: softprops/action-gh-release@v2
         if: github.event_name == 'release'
         with:
-          files: publish/CyberCacti.exe
+          files: publish-win/CyberCacti.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build Linux binary
+        run: >
+          dotnet publish ./CyberCacti/CyberCacti.csproj
+          -c Release
+          -r linux-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -o ./publish-linux
+
+      - name: Package as tar.gz
+        run: tar -czvf CyberCacti-linux-x64.tar.gz -C ./publish-linux .
+
+      - name: Save Linux artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CyberCacti-linux-x64
+          path: CyberCacti-linux-x64.tar.gz
+
+      - name: Upload Linux tar.gz to release
+        uses: softprops/action-gh-release@v2
+        if: github.event_name == 'release'
+        with:
+          files: CyberCacti-linux-x64.tar.gz
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
