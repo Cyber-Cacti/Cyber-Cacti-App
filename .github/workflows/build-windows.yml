@@ -54,6 +54,12 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      - name: Install packaging tools (fpm, rpm, flatpak)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ruby ruby-dev build-essential rpm flatpak flatpak-builder imagemagick
+          sudo gem install --no-document fpm
+
       - name: Build Linux binary
         run: >
           dotnet publish ./CyberCacti/CyberCacti.csproj
@@ -63,19 +69,215 @@ jobs:
           -p:PublishSingleFile=true
           -o ./publish-linux
 
-      - name: Package as tar.gz
-        run: tar -czvf CyberCacti-linux-x64.tar.gz -C ./publish-linux .
+      - name: Package tar.gz, .deb, and .rpm
+        run: |
+          tar -czvf CyberCacti-linux-x64.tar.gz -C ./publish-linux .
 
-      - name: Save Linux artifact
+          mkdir -p pkg/usr/local/bin
+          mkdir -p pkg/usr/share/applications
+
+          cp ./publish-linux/CyberCacti pkg/usr/local/bin/cybercacti
+          chmod +x pkg/usr/local/bin/cybercacti
+
+          cat << 'DESKTOP' > pkg/usr/share/applications/cybercacti.desktop
+          [Desktop Entry]
+          Name=Cyber Cacti
+          Comment=Robotics, environment, and hedgehog conservation
+          Exec=/usr/local/bin/cybercacti
+          Terminal=false
+          Type=Application
+          Categories=Education;Science;Game;
+          DESKTOP
+
+          fpm -s dir -t deb \
+            -n cybercacti \
+            -v 1.0.0 \
+            -a amd64 \
+            --description "Cyber Cacti - Robotics, environment, and hedgehog conservation" \
+            -C pkg \
+            -p cybercacti_1.0.0_amd64.deb \
+            .
+
+          fpm -s dir -t rpm \
+            -n cybercacti \
+            -v 1.0.0 \
+            -a x86_64 \
+            --description "Cyber Cacti - Robotics, environment, and hedgehog conservation" \
+            -C pkg \
+            -p CyberCacti-1.0.0-1.x86_64.rpm \
+            .
+
+      - name: Package AppImage
+        run: |
+          mkdir -p AppDir/usr/bin
+          cp ./publish-linux/CyberCacti AppDir/usr/bin/cybercacti
+          chmod +x AppDir/usr/bin/cybercacti
+
+          # Generate a simple 256x256 PNG icon so AppImage and Flatpak validation pass
+          convert -size 256x256 xc:"#2D5A27" AppDir/cybercacti.png
+
+          cat << 'DESKTOP' > AppDir/cybercacti.desktop
+          [Desktop Entry]
+          Name=Cyber Cacti
+          Exec=cybercacti
+          Icon=cybercacti
+          Type=Application
+          Categories=Education;
+          DESKTOP
+
+          cat << 'APPRUN' > AppDir/AppRun
+          #!/bin/sh
+          HERE="$(dirname "$(readlink -f "$0")")"
+          exec "$HERE/usr/bin/cybercacti" "$@"
+          APPRUN
+          chmod +x AppDir/AppRun
+
+          curl -sL "https://github.comappimagetool-x86_64.AppImage" -o appimagetool
+          chmod +x appimagetool
+          ARCH=x86_64 ./appimagetool --appimage-extract-and-run AppDir CyberCacti-x86_64.AppImage
+
+      - name: Package Flatpak
+        run: |
+          flatpak remote-add --if-not-exists --user flathub https://flathub.org
+          flatpak install --user -y flathub org.freedesktop.Platform//24.08 org.freedesktop.Sdk//24.08
+
+          cat << 'MANIFEST' > com.cybercacti.App.yml
+          app-id: com.cybercacti.App
+          runtime: org.freedesktop.Platform
+          runtime-version: '24.08'
+          sdk: org.freedesktop.Sdk
+          command: cybercacti
+          finish-args:
+            - --socket=x11
+            - --socket=wayland
+            - --share=ipc
+            - --device=dri
+            - --filesystem=home
+          modules:
+            - name: cybercacti
+              buildsystem: simple
+              build-commands:
+                - install -Dm755 CyberCacti /app/bin/cybercacti
+                - install -Dm644 cybercacti.png /app/share/icons/hicolor/256x256/apps/com.cybercacti.App.png
+                - install -Dm644 com.cybercacti.App.desktop /app/share/applications/com.cybercacti.App.desktop
+              sources:
+                - type: file
+                  path: publish-linux/CyberCacti
+                - type: file
+                  path: AppDir/cybercacti.png
+                - type: file
+                  path: com.cybercacti.App.desktop
+          MANIFEST
+
+          cat << 'FDESKTOP' > com.cybercacti.App.desktop
+          [Desktop Entry]
+          Name=Cyber Cacti
+          Comment=Robotics, environment, and hedgehog conservation
+          Exec=cybercacti
+          Icon=com.cybercacti.App
+          Terminal=false
+          Type=Application
+          Categories=Education;Science;Game;
+          FDESKTOP
+
+          flatpak-builder --user --force-clean --repo=flatpak-repo flatpak-build com.cybercacti.App.yml
+          flatpak build-bundle flatpak-repo CyberCacti-x86_64.flatpak com.cybercacti.App
+
+      - name: Save Linux artifacts
         uses: actions/upload-artifact@v4
         with:
           name: CyberCacti-linux-x64
-          path: CyberCacti-linux-x64.tar.gz
+          path: |
+            CyberCacti-linux-x64.tar.gz
+            cybercacti_1.0.0_amd64.deb
+            CyberCacti-1.0.0-1.x86_64.rpm
+            CyberCacti-x86_64.AppImage
+            CyberCacti-x86_64.flatpak
 
-      - name: Upload Linux tar.gz to release
+      - name: Upload Linux packages to release
         uses: softprops/action-gh-release@v2
         if: github.event_name == 'release'
         with:
-          files: CyberCacti-linux-x64.tar.gz
+          files: |
+            CyberCacti-linux-x64.tar.gz
+            cybercacti_1.0.0_amd64.deb
+            CyberCacti-1.0.0-1.x86_64.rpm
+            CyberCacti-x86_64.AppImage
+            CyberCacti-x86_64.flatpak
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  build-macos:
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        rid: [osx-arm64, osx-x64]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build macOS binary
+        run: >
+          dotnet publish ./CyberCacti/CyberCacti.csproj
+          -c Release
+          -r ${{ matrix.rid }}
+          --self-contained true
+          -o ./publish-mac
+
+      - name: Package as .app and .dmg
+        run: |
+          APP_DIR="CyberCacti.app"
+          mkdir -p "$APP_DIR/Contents/MacOS"
+          mkdir -p "$APP_DIR/Contents/Resources"
+
+          cp -R ./publish-mac/* "$APP_DIR/Contents/MacOS/"
+          chmod +x "$APP_DIR/Contents/MacOS/CyberCacti"
+
+          cat << 'PLIST' > "$APP_DIR/Contents/Info.plist"
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleExecutable</key>
+            <string>CyberCacti</string>
+            <key>CFBundleIdentifier</key>
+            <string>com.cybercacti.app</string>
+            <key>CFBundleName</key>
+            <string>Cyber Cacti</string>
+            <key>CFBundlePackageType</key>
+            <string>APPL</string>
+            <key>CFBundleShortVersionString</key>
+            <string>1.0.0</string>
+            <key>NSHighResolutionCapable</key>
+            <true/>
+          </dict>
+          </plist>
+          PLIST
+
+          mkdir -p dmg-staging
+          cp -R "$APP_DIR" dmg-staging/
+          ln -s /Applications dmg-staging/Applications
+
+          hdiutil create -volname "Cyber Cacti" \
+            -srcfolder dmg-staging \
+            -ov -format UDZO \
+            "CyberCacti-${{ matrix.rid }}.dmg"
+
+      - name: Save macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CyberCacti-${{ matrix.rid }}
+          path: CyberCacti-${{ matrix.rid }}.dmg
+
+      - name: Upload macOS .dmg to release
+        uses: softprops/action-gh-release@v2
+        if: github.event_name == 'release'
+        with:
+          files: CyberCacti-${{ matrix.rid }}.dmg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
