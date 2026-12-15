@@ -72,13 +72,51 @@ public partial class ChecklistPage : UserControl
             : "Tick an action when you have completed it.";
     }
 
-    private void Reset_Click(object sender, RoutedEventArgs e)
+    private async void Reset_Click(object sender, RoutedEventArgs e)
     {
-        if (MessageBox.Show(
-                "Are you sure you want to reset all five actions?",
-                "Reset progress",
-                MessageBoxButton.YesNo,
-                MessageBoxImage.Question) != MessageBoxResult.Yes)
+        var owner = TopLevel.GetTopLevel(this) as Window;
+        if (owner is null)
+            return;
+
+        bool confirmed = false;
+        var yesButton = new Button { Content = "Yes", Width = 80 };
+        var noButton = new Button { Content = "No", Width = 80 };
+
+        var dialog = new Window
+        {
+            Title = "Reset progress",
+            Width = 380,
+            Height = 150,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            CanResize = false,
+            Content = new StackPanel
+            {
+                Margin = new Avalonia.Thickness(20),
+                Spacing = 16,
+                Children =
+                {
+                    new TextBlock
+                    {
+                        Text = "Are you sure you want to reset all five actions?",
+                        TextWrapping = Avalonia.Media.TextWrapping.Wrap
+                    },
+                    new StackPanel
+                    {
+                        Orientation = Avalonia.Layout.Orientation.Horizontal,
+                        HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right,
+                        Spacing = 10,
+                        Children = { yesButton, noButton }
+                    }
+                }
+            }
+        };
+
+        yesButton.Click += (_, _) => { confirmed = true; dialog.Close(); };
+        noButton.Click += (_, _) => dialog.Close();
+
+        await dialog.ShowDialog(owner);
+
+        if (!confirmed)
             return;
 
         _host.Session.Tasks = new bool[5];

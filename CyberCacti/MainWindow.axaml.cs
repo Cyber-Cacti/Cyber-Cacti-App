@@ -37,16 +37,43 @@ public partial class MainWindow : Window, IAppHost
 
     public void Navigate(string page) => _shell?.Navigate(page);
 
-    public void SaveProgress()
+    public async void SaveProgress()
     {
         if (ProgressService.Save(Session))
             return;
 
-        MessageBox.Show(
-            "Your progress could not be saved. Please check your computer's storage permissions.",
-            "Cyber Cacti",
-            MessageBoxButton.OK,
-            MessageBoxImage.Warning);
+        var dialog = new Window
+        {
+            Title = "Cyber Cacti",
+            Width = 380,
+            Height = 150,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            CanResize = false,
+            Content = new StackPanel
+            {
+                Margin = new Thickness(20),
+                Spacing = 15,
+                Children =
+                {
+                    new TextBlock
+                    {
+                        Text = "Your progress could not be saved. Please check your computer's storage permissions.",
+                        TextWrapping = Avalonia.Media.TextWrapping.Wrap
+                    },
+                    new Button
+                    {
+                        Content = "OK",
+                        HorizontalAlignment = HorizontalAlignment.Right,
+                        Width = 80
+                    }
+                }
+            }
+        };
+
+        if (dialog.Content is StackPanel panel && panel.Children[1] is Button okButton)
+            okButton.Click += (_, _) => dialog.Close();
+
+        await dialog.ShowDialog(this);
     }
 
     protected override void OnClosed(EventArgs e)
