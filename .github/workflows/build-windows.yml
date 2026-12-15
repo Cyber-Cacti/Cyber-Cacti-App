@@ -1,4 +1,3 @@
-
 name: Build Cyber Cacti Windows Release
 
 on:
@@ -30,6 +29,12 @@ jobs:
           --self-contained false
           -p:PublishSingleFile=true
           -o ./publish
+
+      - name: Save Windows executable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CyberCacti-win-x64
+          path: publish/CyberCacti.exe
 
       - name: Upload executable to release
         uses: softprops/action-gh-release@v2
