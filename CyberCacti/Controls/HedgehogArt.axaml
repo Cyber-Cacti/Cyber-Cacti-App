@@ -1,6 +1,6 @@
 <UserControl x:Class="CyberCacti.Controls.HedgehogArt"
              xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://microsoft.comwinfx/2006/xaml">
     <Viewbox Stretch="Uniform">
         <Canvas Width="180" Height="120">
             <Ellipse Canvas.Left="28" Canvas.Top="96" Width="118" Height="16" Fill="#1A000000"/>
@@ -12,7 +12,7 @@
             <Ellipse Canvas.Left="136" Canvas.Top="58" Width="9" Height="9" Fill="#1C241F"/>
             <Ellipse Canvas.Left="138.5" Canvas.Top="59.5" Width="3.2" Height="3.2" Fill="#F7F3EA"/>
             <Ellipse Canvas.Left="152" Canvas.Top="70" Width="12" Height="9" Fill="#2C241C"/>
-            <Path Stroke="#A87858" StrokeThickness="1.6" StrokeStartLineCap="Round" Data="M138,78 Q146,84 154,78"/>
+            <Path Stroke="#A87858" StrokeThickness="1.6" StrokeLineCap="Round" Data="M138,78 Q146,84 154,78"/>
             <Ellipse Canvas.Left="70" Canvas.Top="70" Width="48" Height="28" Fill="#C4A07A"/>
             <Ellipse Canvas.Left="62" Canvas.Top="88" Width="18" Height="12" Fill="#C9A17C"/>
             <Ellipse Canvas.Left="96" Canvas.Top="90" Width="18" Height="12" Fill="#C9A17C"/>
