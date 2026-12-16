@@ -67,6 +67,7 @@ jobs:
           -r linux-x64
           --self-contained true
           -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
           -o ./publish-linux
 
       - name: Package tar.gz, .deb, and .rpm
@@ -93,6 +94,7 @@ jobs:
             -n cybercacti \
             -v 1.0.0 \
             -a amd64 \
+            --depends libfontconfig1 \
             --description "Cyber Cacti - Robotics, environment, and hedgehog conservation" \
             -C pkg \
             -p cybercacti_1.0.0_amd64.deb \
@@ -102,6 +104,7 @@ jobs:
             -n cybercacti \
             -v 1.0.0 \
             -a x86_64 \
+            --depends fontconfig \
             --description "Cyber Cacti - Robotics, environment, and hedgehog conservation" \
             -C pkg \
             -p CyberCacti-1.0.0-1.x86_64.rpm \
@@ -113,7 +116,6 @@ jobs:
           cp ./publish-linux/CyberCacti AppDir/usr/bin/cybercacti
           chmod +x AppDir/usr/bin/cybercacti
 
-          # Generate a simple 256x256 PNG icon so AppImage and Flatpak validation pass
           convert -size 256x256 xc:"#2D5A27" AppDir/cybercacti.png
 
           cat << 'DESKTOP' > AppDir/cybercacti.desktop
@@ -138,8 +140,19 @@ jobs:
 
       - name: Package Flatpak
         run: |
-          flatpak remote-add --if-not-exists --user flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak remote-add --if-not-exists --user flathub https://flathub.org
           flatpak install --user -y flathub org.freedesktop.Platform//24.08 org.freedesktop.Sdk//24.08
+
+          cat << 'FDESKTOP' > com.cybercacti.App.desktop
+          [Desktop Entry]
+          Name=Cyber Cacti
+          Comment=Robotics, environment, and hedgehog conservation
+          Exec=cybercacti
+          Icon=com.cybercacti.App
+          Terminal=false
+          Type=Application
+          Categories=Education;Science;Game;
+          FDESKTOP
 
           cat << 'MANIFEST' > com.cybercacti.App.yml
           app-id: com.cybercacti.App
@@ -169,17 +182,6 @@ jobs:
                   path: com.cybercacti.App.desktop
           MANIFEST
 
-          cat << 'FDESKTOP' > com.cybercacti.App.desktop
-          [Desktop Entry]
-          Name=Cyber Cacti
-          Comment=Robotics, environment, and hedgehog conservation
-          Exec=cybercacti
-          Icon=com.cybercacti.App
-          Terminal=false
-          Type=Application
-          Categories=Education;Science;Game;
-          FDESKTOP
-
           flatpak-builder --user --force-clean --repo=flatpak-repo flatpak-build com.cybercacti.App.yml
           flatpak build-bundle flatpak-repo CyberCacti-x86_64.flatpak com.cybercacti.App
 
@@ -206,12 +208,8 @@ jobs:
             CyberCacti-x86_64.flatpak
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
   build-macos:
     runs-on: macos-latest
-    strategy:
-      matrix:
-        rid: [osx-arm64, osx-x64]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -221,26 +219,50 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Build macOS binary
-        run: >
-          dotnet publish ./CyberCacti/CyberCacti.csproj
-          -c Release
-          -r ${{ matrix.rid }}
-          --self-contained true
-          -o ./publish-mac
+      - name: Build macOS arm64 and x64 binaries
+        run: |
+          dotnet publish ./CyberCacti/CyberCacti.csproj \
+            -c Release \
+            -r osx-arm64 \
+            --self-contained true \
+            -o ./publish-mac-arm64
 
-      - name: Package as .app and .dmg
+          dotnet publish ./CyberCacti/CyberCacti.csproj \
+            -c Release \
+            -r osx-x64 \
+            --self-contained true \
+            -o ./publish-mac-x64
+
+      - name: Create Universal .app and .dmg
         run: |
           APP_DIR="CyberCacti.app"
           mkdir -p "$APP_DIR/Contents/MacOS"
           mkdir -p "$APP_DIR/Contents/Resources"
 
-          cp -R ./publish-mac/* "$APP_DIR/Contents/MacOS/"
+          # Copy base managed DLLs and assets from arm64 publish
+          cp -R ./publish-mac-arm64/* "$APP_DIR/Contents/MacOS/"
+
+          # Merge main apphost binary into a Universal (arm64 + x86_64) Mach-O binary
+          lipo -create \
+            ./publish-mac-arm64/CyberCacti \
+            ./publish-mac-x64/CyberCacti \
+            -output "$APP_DIR/Contents/MacOS/CyberCacti"
           chmod +x "$APP_DIR/Contents/MacOS/CyberCacti"
+
+          # Merge all native .dylib libraries (SkiaSharp, HarfBuzz, .NET runtime) into Universal binaries
+          for dylib in ./publish-mac-arm64/*.dylib; do
+            name=$(basename "$dylib")
+            if [ -f "./publish-mac-x64/$name" ]; then
+              lipo -create \
+                "./publish-mac-arm64/$name" \
+                "./publish-mac-x64/$name" \
+                -output "$APP_DIR/Contents/MacOS/$name"
+            fi
+          done
 
           cat << 'PLIST' > "$APP_DIR/Contents/Info.plist"
           <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com/DTDs/PropertyList-1.0.dtd">
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
           <plist version="1.0">
           <dict>
             <key>CFBundleExecutable</key>
@@ -253,11 +275,19 @@ jobs:
             <string>APPL</string>
             <key>CFBundleShortVersionString</key>
             <string>1.0.0</string>
+            <key>LSArchitecturePriority</key>
+            <array>
+              <string>arm64</string>
+              <string>x86_64</string>
+            </array>
             <key>NSHighResolutionCapable</key>
             <true/>
           </dict>
           </plist>
           PLIST
+
+          # Ad-hoc sign the universal app bundle so Apple Silicon Macs don't reject modified Mach-O binaries
+          codesign --force --deep --sign - "$APP_DIR"
 
           mkdir -p dmg-staging
           cp -R "$APP_DIR" dmg-staging/
@@ -266,18 +296,19 @@ jobs:
           hdiutil create -volname "Cyber Cacti" \
             -srcfolder dmg-staging \
             -ov -format UDZO \
-            "CyberCacti-${{ matrix.rid }}.dmg"
+            "CyberCacti-macos-universal.dmg"
 
       - name: Save macOS artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CyberCacti-${{ matrix.rid }}
-          path: CyberCacti-${{ matrix.rid }}.dmg
+          name: CyberCacti-macos-universal
+          path: CyberCacti-macos-universal.dmg
 
       - name: Upload macOS .dmg to release
         uses: softprops/action-gh-release@v2
         if: github.event_name == 'release'
         with:
-          files: CyberCacti-${{ matrix.rid }}.dmg
+          files: CyberCacti-macos-universal.dmg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
