@@ -25,8 +25,9 @@ jobs:
           dotnet publish ./CyberCacti/CyberCacti.csproj
           -c Release
           -r win-x64
-          --self-contained false
+          --self-contained true
           -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
           -o ./publish-win
 
       - name: Save Windows artifact
@@ -311,4 +312,3 @@ jobs:
           files: CyberCacti-macos-universal.dmg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
