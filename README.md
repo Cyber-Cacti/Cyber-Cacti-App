@@ -1,6 +1,6 @@
 # Cyber Cacti
 
-Cyber Cacti is an app combining environmental awareness, robotics and hedgehog conservation.
+Cyber Cacti is an app combining environmental awareness, robotics, and hedgehog conservation.
 
 ## Features
 
@@ -14,11 +14,11 @@ Cyber Cacti is an app combining environmental awareness, robotics and hedgehog c
 
 ### Windows
 - **Windows 10 / 11 (x64):** Download `CyberCacti.exe` and double-click to run.
+- *Note: Requires the [.NET 10 Desktop Runtime](https://microsoft.com).*
 
 ### macOS
-- **Apple Silicon (M1 / M2 / M3 / M4):** Download `CyberCacti-osx-arm64.dmg`
-- **Intel Macs:** Download `CyberCacti-osx-x64.dmg`
-- *Note: Because the app is not notarised with an Apple Developer ID, right-click `CyberCacti.app` and choose **Open** on first launch.*
+- **Universal (Apple Silicon M1–M4 & Intel Macs):** Download `CyberCacti-macos-universal.dmg`, open it, and drag **Cyber Cacti** to your **Applications** folder.
+- *Note: Because the app is not notarised with an Apple Developer ID, right-click `CyberCacti.app` and choose **Open** on first launch (or allow it under **System Settings → Privacy & Security**).*
 
 ### Linux
 - **Ubuntu / Debian / Kali / Mint (`.deb`):**
@@ -37,6 +37,6 @@ Cyber Cacti is an app combining environmental awareness, robotics and hedgehog c
 - **Flatpak (`.flatpak`):**
   ```bash
   flatpak install ./CyberCacti-x86_64.flatpak
+  flatpak run com.cybercacti.App
   ```
 - **Portable Archive (`.tar.gz`):** Extract and run `./CyberCacti`.
-
