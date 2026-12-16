@@ -141,7 +141,8 @@ jobs:
 
       - name: Package Flatpak
         run: |
-          flatpak remote-add --if-not-exists --user flathub https://flathub.org
+          FLATHUB_URL="https://flathub.org"
+          flatpak remote-add --if-not-exists --user flathub "$FLATHUB_URL"
           flatpak install --user -y flathub org.freedesktop.Platform//24.08 org.freedesktop.Sdk//24.08
 
           cat << 'FDESKTOP' > com.cybercacti.App.desktop
@@ -261,9 +262,10 @@ jobs:
             fi
           done
 
-          cat << 'PLIST' > "$APP_DIR/Contents/Info.plist"
+          DTD_URL="https://apple.com"
+          cat << PLIST > "$APP_DIR/Contents/Info.plist"
           <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "$DTD_URL">
           <plist version="1.0">
           <dict>
             <key>CFBundleExecutable</key>
